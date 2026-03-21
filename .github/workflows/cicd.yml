@@ -58,5 +58,5 @@ jobs:
           echo "DASH_CREDS=${DASH_CREDS}" >> .env
           echo "ECMA_EMAIL=${ECMA_EMAIL}" >> .env
           docker compose -f docker-compose.prod.yml down --remove-orphans || exit 1
-          docker compose -f docker-compose.prod.yml up -d --build --force-recreate || exit 1
+          docker compose -f docker-compose.prod.yml up -d --build --force-recreate traefik || exit 1
           EOF
