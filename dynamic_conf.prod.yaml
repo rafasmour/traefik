@@ -8,6 +8,10 @@ http:
         - websecure
       tls:
         certResolver: myresolver
+        domains:
+          - main: '{{ env "DOMAIN" }}'
+            sans:
+              - '*.{{ env "DOMAIN" }}'
       middlewares:
         - basic-auth
   middlewares:

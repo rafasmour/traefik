@@ -17,6 +17,7 @@ keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
 subjectAltName = @alt_names
 [alt_names]
 DNS.1 = *.$DOMAIN
+DNS.2 = $DOMAIN
 IP.1 = $IP
 EOF
 openssl x509 -req -in $MYCERT.csr -CA $CANAME.crt -CAkey $CANAME.key -CAcreateserial -out $MYCERT.crt -days 365 -sha256 -extfile $MYCERT.v3.ext

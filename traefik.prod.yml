@@ -22,5 +22,8 @@ certificatesResolvers:
     acme:
       email: 'rafasmour@gmail.com'
       storage: /letsencrypt/acme.json
-      httpChallenge:
-        entryPoint: web
+      dnsChallenge:
+        provider: cloudflare
+        resolvers:
+          - "1.1.1.1:53"
+          - "1.0.0.1:53"
